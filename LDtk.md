@@ -86,10 +86,15 @@ Now that we have our entities, we can now access their field values by using eit
 
 #### Primitive types
 These methods expect a typed parameter to determine the value to return.
-For example, if the `Hero` entity had an integer field named `health` defined, one would expect the `field` method to return an `Int`.
+For example, if the `Hero` entity had an integer field named `health` defined, one would expect the `field` method to return an `Int`. It even supports fields that can be `null`.
+
 ```Kotlin
 // field() return an LDtkValueField object which wraps the actual value which can be accessed with the 'value' property
 val health = hero.field<Int>("health").value
+val canDie = hero.field<Boolean>("canDie").value
+
+// can be null
+val startingWep = hero.field<LDtkEnumValue?>.value
 ```
 
 One can pass in any primitive type passed on the LDtk field type. The goes for `Int`, `Float`, `Boolean`, `Color`, and `Point`.
