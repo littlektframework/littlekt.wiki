@@ -53,3 +53,15 @@ batch.use(camere.viewProjection) {
     layer.render(it, camera)
 }
 ```
+
+Rendering each layer separately can be advantageous due to being able to render other items of the application on top or below certain layers if needed. 
+
+```Kotlin
+val bgLayer = level["background"]
+val foregroundLayer = level["foreground"]
+batch.use(camere.viewProjection) {
+    bgLayer.render(it, camera)
+    player.render(it)
+    foregroundLayer.render(it, camera)
+}
+```
