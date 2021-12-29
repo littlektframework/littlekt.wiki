@@ -65,3 +65,51 @@ batch.use(camere.viewProjection) {
     foregroundLayer.render(it, camera)
 }
 ```
+
+## Entities
+As we know, LDtk offers creating entities and setting certain field values on that entity in each level of the map. LittleKt offers a way to access those entities and thus their fields for each level.
+
+One can do that by first grabbing the level from the `LDtkWorld` object and calling the `entities` method.
+```Kotlin
+val map = resourcesVfs["ldtk/sample.ldtk"].readLDtkMap()
+val level = map["MyLevelName"]
+
+// returns a list
+val enemies = level.entities("Enemy") 
+
+// returns a list - since we only have one hero entity on the map we can just grab the first value in the list
+val hero = level.entities("Hero")[0] 
+```
+
+### Fields
+Now that we have our entities, we can now access their field values by using either the `field` or `fieldArray` methods on the `LDtkEntity` object. 
+
+#### Primitive types
+These methods expect a typed parameter to determine the value to return.
+For example, if the `Hero` entity had an integer field named `health` defined, one would expect the `field` method to return an `Int`.
+```Kotlin
+// field() return an LDtkValueField object which wraps the actual value which can be accessed with the 'value' property
+val health = hero.field<Int>("health").value
+```
+
+One can pass in any primitive type passed on the LDtk field type. The goes for `Int`, `Float`, `Boolean`, `Color`, and `Point`.
+
+#### Enums
+One can also access Enums defined in LDtk:
+
+```Kotlin
+// assuming we have an 'Items' enum defined in LDtk
+val weapon = hero.field<LDtkEnumValue>("StartWeapon").value
+if (weapon.name == "Sword") {
+    // equip sword
+}
+```
+
+#### Arrays
+LDtk also offers defining the exact same fields above but as an array, or in the case of LittleKt, as a `List`. Accessing the array field is just as easy as the single value field but instead of a single value it returns a list of values.
+
+```Kotlin
+// returns a list of points
+val path = mob.fieldArray<Point>("walkPath").values
+val backpack = hero.fieldArray<LDtkEnumValue>("backpack").values
+```
