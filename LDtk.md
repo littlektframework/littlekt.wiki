@@ -23,3 +23,33 @@ batch.use(camere.viewProjection) {
     map.render(it, camera)
 }
 ```
+
+## Render a specific level of the map
+If a specific level is needed, one can grab that by using the `levelsMap` property or the `get` operator on the `LDtkWorld` object.
+```Kotlin
+val level = map["MyLevelName"]
+```
+
+To render it one can simply call the `render` method on the level object.
+```Kotlin
+val batch = SpriteBatch(context)
+val camera = OrthographicCamera(context.graphics.width, context.graphics.height)
+batch.use(camere.viewProjection) {
+    level.render(it, camera)
+}
+```
+
+## Render specific layers of a level
+One can access specific layers of a level by using the `layers` property or the `get` operator on the `LDtkLevel` object.
+```Kotlin
+val layer = level["MyCustomTilesLayer"]
+```
+
+As with the LDtk world and level objects, rendering the layer is done the same:
+```Kotlin
+val batch = SpriteBatch(context)
+val camera = OrthographicCamera(context.graphics.width, context.graphics.height)
+batch.use(camere.viewProjection) {
+    layer.render(it, camera)
+}
+```
