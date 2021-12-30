@@ -27,8 +27,10 @@ Pretty easy, right? We can start the app by using the `start` method which expec
 class MyGame(context: Context) : ContextListener(context) { }
 ```
 
-Now we can go back and start the app by calling the `start` method.
+Now we can go back and start the app by calling the `start` method. The lambda passes in a `Context` reference which we can use to pass into our `ContextListener`.
 
 ```Kotlin
 app.start { MyGame(it) }
 ```
+
+Now if we run the application, we should see a window pop up with the title of *"My First LittleKt App"*.
