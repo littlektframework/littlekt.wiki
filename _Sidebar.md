@@ -4,9 +4,8 @@
 
 **Getting Started**
 
-[[Initial Setup]]
-
-[[First application]]
+* [[Initial Setup]]
+* [[First application]]
 
 <details><summary>Graphics</summary>
 
