@@ -2,21 +2,33 @@ This tutorial assumes the initial project setup has already been completed. If n
 
 For this tutorial we will be using the `JVM` target for our testing. Ensure there is a `jvmMain` module already created.
 
-# Context
+# The application
 
-The first thing when creating a new LittleKt application is to create a `Context`. The context is the gateway into everything LittleKt has to offer. Each target may take slightly different parameters when creating a new `Context` but fortunately there is a method that we can make use of to make it easy.
+The first thing when creating a new LittleKt application is to create a `LittleKtApp`. This app, once started, will create a context in which we can pass on in to our listeners to make use of. Each target may take slightly different parameters when creating a new `LittleKtApp` but fortunately there is a method that we can make use of to make it easy.
 
 ```Kotlin
 // Under jvmMain/kotlin/my/game
 
 fun main(args: Array<String>) {
-    createLittleKtApp {
+    val app = createLittleKtApp {
         width = 960
         height = 540
         vSync = true
         title = "My First LittleKt App"
-    }.start {
-        // TODO
     }
 }
+```
+
+Pretty easy, right? We can start the app by using the `start` method which expects a lambda that returns a `ContextListener`. But before that we need to actually create a `ContextListener`.
+
+`ContextListener` allows use to "listen" in on the `Context` and access all the goodies it offers. Creating a `ContextListener` is as easy as extending the class under `commonMain`.
+
+```Kotlin
+class MyGame(context: Context) : ContextListener(context) { }
+```
+
+Now we can go back and start the app by calling the `start` method.
+
+```Kotlin
+app.start { MyGame(it) }
 ```
