@@ -3,7 +3,6 @@
 [[Home]]
 
 **Getting Started**
-
 * [[Initial Setup]]
 * [[First application]]
 
