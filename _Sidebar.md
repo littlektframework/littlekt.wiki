@@ -14,7 +14,6 @@
 * [[The Game Class]]
 * [[Logging]]
 
-
 </details>
 
 [[Input]]
@@ -30,11 +29,14 @@
 * [[Batching and Textures]]
 * [[TTF Files and Rendering]]
 * [[Texture Atlas]]
-* [[Cameras]]
+* [[Cameras and Viewports]]
 * [[Creating and Playing Animations]]
 * [[Creating and Emitting Particles]]
 * Tilemaps
   - [[LDtk]]
   - [[Tiled]]
-
+* [[OpenGL Profiling and Stats]]
+* [[Meshes]]
+* [[Shaders]]
+* [[Frame Buffer Objects]]
 </details>
