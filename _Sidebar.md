@@ -5,7 +5,7 @@
 ## Getting Started
 * [[Initial Setup]]
 * [[First application]]
-* [[A simple game]]
+* [[First game]]
 
 ## Developer's Guide
 <details><summary>Framework Details</summary>
