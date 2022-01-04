@@ -5,7 +5,6 @@ The wiki is currently under construction and many pages may not have been create
 [[Home]]
 
 ## Getting Started
-* [[Initial Setup]]
 * [[First application]]
 * [[First game]]
 
