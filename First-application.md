@@ -61,7 +61,7 @@ If we need a top level variable, and need to avoid `null` and `lateinit var` we 
 
 ```Kotlin
 val texture by load<Texture>(resourcesVfs["texture.png"])
-val slices by prepare<TextureSlice> { texture.slice[16, 16] }
+val slices by prepare<TextureSlice> { texture.slice(16, 16) }
 ```
 
 The `prepare` method is essentially the same as the Kotlin's `lazy` delegate but does one thing more within the `Game` class. Once all the assets are loaded, any variable that needs prepared via the `prepare` will be invoked and created. Once that happens, the `Game` class will invoke the `create` method. All variables will be accessible by the time the `create` method is invoked. If for some reason your game doesn't need it prepared by the time `create` is invoked, then we can just use `lazy` instead and access whenever it is truly needed.
@@ -70,7 +70,7 @@ The `prepare` method is essentially the same as the Kotlin's `lazy` delegate but
 class MyGame(context: Context) : Game<Scene>(context) {
 
     val texture by load<Texture>(resourcesVfs["texture.png"])
-    val slices by prepare<TextureSlice> { texture.slice[16, 16] }
+    val slices by prepare<TextureSlice> { texture.slice(16, 16) }
     
     override fun create() {
         // access any of the variables from above
