@@ -10,13 +10,11 @@ The wiki is currently under construction and many pages may not have been create
 * [[First game]]
 
 ## Developer's Guide
-<details><summary>Framework Details</summary>
+<summary>Framework Details</summary>
 
 * [[Context and ContextListener]]
 * [[The Game Class]]
 * [[Logging]]
-
-</details>
 
 [[Input]]
 
@@ -26,7 +24,7 @@ The wiki is currently under construction and many pages may not have been create
 
 [[Assets]]
 
-<details><summary>Graphics</summary>
+<summary>Graphics</summary>
 
 * [[Batching and Textures]]
 * [[TTF Files and Rendering]]
@@ -41,4 +39,3 @@ The wiki is currently under construction and many pages may not have been create
 * [[Meshes]]
 * [[Shaders]]
 * [[Frame Buffer Objects]]
-</details>
