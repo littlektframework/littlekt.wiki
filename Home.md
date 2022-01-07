@@ -32,6 +32,7 @@ The wiki is currently under construction and many pages may not have been create
 <summary>Graphics</summary>
 
 * [[Batching and Textures]]
+* [[Bitmap Fonts]]
 * [[TTF Files and Rendering]]
 * [[Texture Atlas]]
 * [[Cameras and Viewports]]
