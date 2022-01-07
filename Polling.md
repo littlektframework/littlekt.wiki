@@ -128,6 +128,4 @@ input.connectedGamepads.forEach { gamepad ->
     val pressed = input.isGamepadButtonPressed(GameButton.PS_CROSS, gamepad = gamepad.index)
 }
 ```
-
-
-
+[[Prev | Gamepads]] | [[Next | Event Based]]
