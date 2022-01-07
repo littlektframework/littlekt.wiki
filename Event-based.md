@@ -91,9 +91,5 @@ class MyGame(context: Context) : Game<Scene>(context), InputProcessor {
     }
 }
 ```
-
-
-
-
-
+[[Prev | Polling]] | [[Home]]
 
