@@ -34,7 +34,7 @@
 <details><summary>Graphics</summary>
 
 * [[Batching and Textures]]
-* [[Bitmap fonts]]
+* [[Bitmap Fonts]]
 * [[TTF Files and Rendering]]
 * [[Texture Atlas]]
 * [[Cameras and Viewports]]
