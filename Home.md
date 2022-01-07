@@ -15,7 +15,13 @@ The wiki is currently under construction and many pages may not have been create
 * [[The Game Class]]
 * [[Logging]]
 
-[[Input]]
+<summary>Input</summary>
+
+* [[Mouse and Keyboard]]
+* [[Gamepads]]
+* Types
+  - [[Polling]]
+  - [[Event based]]
 
 [[Virtual File System]]
 
