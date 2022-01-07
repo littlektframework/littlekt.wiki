@@ -10,3 +10,6 @@ Mouse inputs can be [[polled | Polling]] or processed via [[events | Event Based
 ## Keyboard
 
 LittleKt comes with its own key-code table ([source](https://github.com/littlektframework/littlekt/blob/a97f8a04857006d2b74216c138c4b31156ea8433/core/src/commonMain/kotlin/com/lehaine/littlekt/input/Input.kt#L14)) which handles handling all the different key-codes on each platform. Key-code presses and releases can be queried via [[polling | Polling]] as able to be processed via generated [[events | Event Based]].
+
+
+[[Next | Gamepads]]
