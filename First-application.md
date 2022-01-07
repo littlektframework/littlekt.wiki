@@ -85,4 +85,4 @@ class MyGame(context: Context) : Game<Scene>(context) {
 
 Now if we run the application, we should see a window pop up with the title of *"My First LittleKt App"*.
 
-Next steps: Checkout [[creating your first game | First-game]].
+Next step: [[creating your first game | First-game]].
