@@ -15,7 +15,15 @@
 
 </details>
 
-[[Input]]
+<details><summary>Input</summary>
+
+* [[Mouse and Keyboard]]
+* [[Gamepads]]
+* Types
+  - [[Polling]]
+  - [[Event based]]
+
+</details>
 
 [[Virtual File System]]
 
