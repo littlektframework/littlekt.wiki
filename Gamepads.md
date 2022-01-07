@@ -54,3 +54,5 @@ Change the gamepad mapping by updating the `mapping` value in a `GamepadInfo`:
 ```Kotlin
 gamepad.mapping = MyCustomGamepadMapping()
 ```
+
+[[Prev | Mouse and Keyboard]] | [[Next | Polling]]
