@@ -10,11 +10,15 @@ The first thing when creating a new LittleKt application is to create a `LittleK
 // Under jvmMain/kotlin/my/game
 
 fun main(args: Array<String>) {
-    val app = createLittleKtApp {
-        width = 960
-        height = 540
-        vSync = true
-        title = "My First LittleKt App"
+    runBlocking {
+        createLittleKtApp {
+            width = 960
+            height = 540
+            vSync = true
+            title = "My First LittleKt App"
+        }.start {
+            DisplayTest(it)
+        }
     }
 }
 ```
@@ -26,8 +30,12 @@ Pretty easy, right? We can start the app by using the `start` method which expec
 ```Kotlin
 class MyGame(context: Context) : ContextListener(context) {
 
-    override fun render(dt: Duration) {
-        // do any rendering and update logic here
+    override suspend fun Context.start() {
+        // this is where we can use the context to add render calls, dispose, calls, etc. All the logic should go here.
+        val texture = resourceVfs["texture.png"].readTexture() // reads a texture on the main thread from the resources
+        onRender { dt -> // this adds a render updater that is called on every frame
+            // render logic can go here
+        }
     }
 }
 ```
@@ -69,15 +77,12 @@ The `prepare` method is essentially the same as the Kotlin's `lazy` delegate but
 ```Kotlin
 class MyGame(context: Context) : Game<Scene>(context) {
 
-    val texture by load<Texture>(resourcesVfs["texture.png"])
+    val texture by load<Texture>(resourcesVfs["texture.png"]) // loads on a separate thread
     val slices by prepare<TextureSlice> { texture.slice(16, 16) }
     
-    override fun create() {
+    override suspend fun Context.run() {
         // access any of the variables from above
-    }
-
-    override fun update(dt: Duration) {
-        // the Game class prevent override of the render method but provides the 'update' method instead.
+        // the Game class prevent override of the start method but provides the 'rum' method instead.
         // do any of the rendering and update logic here
     }
 }
