@@ -74,3 +74,46 @@ context.resourcesVfs["path/to/file/in/resources"].readBytes()
 context.storageVfs["myUniqueKey"].readKeystore()
 ```
 
+## Vfs loaders
+**LittleKt** provides a bunch of extension utility methods to for reading `VfsFile` paths into different types of formats and objects. The are located in the [VfsLoaders](https://github.com/littlektframework/littlekt/blob/master/core/src/commonMain/kotlin/com/lehaine/littlekt/file/vfs/VfsLoaders.kt) file.
+
+#### Reading a texture
+
+`readTexture()`: reads the and creates a `Texture` and `prepares` it. Accepts parameters for setting the `Texture.minFilter`, `Texture.magFilter`, and whether to use `mipmaps`.
+
+```Kotlin
+val texture = resourcesVfs["my_texture.png"].readTexture()
+```
+
+#### Reading a TextureAtlas
+
+`readAtlas()`: reads a file as an atlas. Currently supports only JSON format.
+
+```Kotlin
+val texture = resourcesVfs["tiles.atlas.json"].readAtlas()
+```
+
+#### Reading a BitmapFont
+`readBitmapFont()`: reads file as a `BitmapFont` and accepts parameters for setting the `Texture.magFilter` and whether to use `mipmaps`.
+
+```Kotlin
+val texture = resourcesVfs["tiles.atlas.json"].readBitmapFont()
+```
+
+#### Reading an LDtk Map
+
+`readLDtkMap()`: reads file as a `LDtkWorld`. Accepts parameters for `loadAllLevels`, the specified level index `levelIdx`, if applicable, and the `tilesetBorder` thickness when slicing any corresponding tile textures to prevent atlas bleeding. Loading a `LDtk` file will have the loaders created to read and parse the data to prevent loading and rebinding textures that are shared across levels.
+
+```Kotlin
+val world = resourcesVfs["my_world.ldtk"].readLDtkMap()
+```
+
+If we aren't loading all the levels of a `LDtk` file at once, we can load other levels later with `readLDtkLevel()`. 
+
+```Kotlin
+val level = resourcesVfs["my_world.ldtk"].readLDtkLevel(levelIdx = 1)
+```
+
+#### Reaading an AudioClip
+
+`readAudioClip()`: 
