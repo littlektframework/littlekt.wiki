@@ -1,0 +1,52 @@
+**LittleKt** supports the use of [coroutines](https://kotlinlang.org/docs/reference/coroutines.html) and asynchronous operations.
+
+## Coroutines
+The `Context` is the default scope that should be used instead of `GlobalScope` in a **LittleKt** application. We can also use the `KtScope` object which points to the same `CoroutineContext`. Sometimes it might be easier to switch using `KtScope` vs trying to a `Context` reference.
+
+LittleKt provides a main implementation of coroutine dispatchers called.
+
+* `RenderingThreadDispatcher`: executes tasks on the main rendering thread. Available via `Disptachers.KT`. This is the default dispatcher used by the `Context` / `KtScope` internally.
+
+LittleKt also provides a few utility methods:
+
+* `onRenderingThread`: suspends the coroutine to execute a task on the main rendering thread and return its result. Should be used if you dispatch a
+corutine with a non-rendering thread dispatcher and need to execute a task on the main rendering thread, such as preparing a `Texture`.
+* `isOnRenderingThread`: checks if the corutine is being executed on the main rendering thread.
+
+
+### Usage
+Start a coroutine on the main rendering thread:
+```Kotlin
+suspend fun Context.doWork() {
+    launch { // can also call context.launch directly.
+        logger.info { "A coroutine from the render thread!" }
+    }
+}
+```
+
+```Kotlin
+suspend fun Context.doWork() {
+    KtScope.launch { // the same thing as context.launch
+        logger.info { "A coroutine from the render thread!" }
+    }
+}
+```
+
+Switching threads:
+
+```Kotlin
+private val job = Job()
+private val scope = CoroutineScope(job)
+fun switchThreads() {
+    scope.launch {
+        logger.info { "On scope context!" }
+        withContext(Dispatchers.KT) {
+            logger.info { "On render thread" }
+        }
+        logger.info { "Back on scope context!" }
+        onRenderingThread {
+            logger.info { "Back on render thread"}
+        }
+    }
+}
+```
