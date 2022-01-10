@@ -85,19 +85,35 @@ context.storageVfs["myUniqueKey"].readKeystore()
 val texture = resourcesVfs["my_texture.png"].readTexture()
 ```
 
+#### Reading an image as Pixmap
+
+`readPixmap()`: reads the file as a `Pixmap`. This does not create a `Texture`.
+
+```Kotlin
+val pixmap = resourcesVfs["my_image.png"].readPixmap()
+```
+
 #### Reading a TextureAtlas
 
 `readAtlas()`: reads a file as an atlas. Currently supports only JSON format.
 
 ```Kotlin
-val texture = resourcesVfs["tiles.atlas.json"].readAtlas()
+val atlas: TextureAtlas = resourcesVfs["tiles.atlas.json"].readAtlas()
 ```
 
 #### Reading a BitmapFont
-`readBitmapFont()`: reads file as a `BitmapFont` and accepts parameters for setting the `Texture.magFilter` and whether to use `mipmaps`.
+`readBitmapFont()`: reads file as a `BitmapFont`. Aaccepts parameters for setting the `Texture.magFilter` and whether to use `mipmaps`.
 
 ```Kotlin
-val texture = resourcesVfs["tiles.atlas.json"].readBitmapFont()
+val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
+```
+
+#### Reading a TTfFont
+
+`readTtfFont()`: reads file as a `TtfFont`. Accepts a string for loading the specified glyphs in the string.
+
+```Kotlin
+val font: TtfFont = resourcesVfs["arial.ttf"].readTtfFont() // defaults to base latin characters
 ```
 
 #### Reading an LDtk Map
@@ -105,15 +121,19 @@ val texture = resourcesVfs["tiles.atlas.json"].readBitmapFont()
 `readLDtkMap()`: reads file as a `LDtkWorld`. Accepts parameters for `loadAllLevels`, the specified level index `levelIdx`, if applicable, and the `tilesetBorder` thickness when slicing any corresponding tile textures to prevent atlas bleeding. Loading a `LDtk` file will have the loaders created to read and parse the data to prevent loading and rebinding textures that are shared across levels.
 
 ```Kotlin
-val world = resourcesVfs["my_world.ldtk"].readLDtkMap()
+val world: LDtkWorld = resourcesVfs["my_world.ldtk"].readLDtkMap()
 ```
 
 If we aren't loading all the levels of a `LDtk` file at once, we can load other levels later with `readLDtkLevel()`. 
 
 ```Kotlin
-val level = resourcesVfs["my_world.ldtk"].readLDtkLevel(levelIdx = 1)
+val level: LDtkLevel = resourcesVfs["my_world.ldtk"].readLDtkLevel(levelIdx = 1)
 ```
 
 #### Reaading an AudioClip
 
-`readAudioClip()`: 
+`readAudioClip()`: read the file as an `AudioClip`.
+
+```Kotlin
+val audioClip: AudioClip = resourcesVfs["my_audio.wav"].readAudioClip()
+```
