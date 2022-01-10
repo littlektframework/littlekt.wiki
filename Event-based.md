@@ -74,9 +74,27 @@ Gamepad events:
 * `gamepadJoystickMoved`: called when a joystick on a gamepad is moved. Reports the stick and the current axis values of that joystick.
 * `gamepadTriggerChanged`: called when a trigger axis is changed. This is mainly to handle trigger buttons such as the `LT` and `RT` buttons on an Xbox controller.
 
-
 Implementing the `InputProcessor` interface in a `ContextListener`:
 
+### Using an `InputProcessorBuilder` with syntactic sugar
+```Kotlin
+class MyGame(context: Context) : Game<Scene>(context) {
+
+    // override any of the methods in InputProcessor that we want to actually make use of.
+    override suspend fun Context.run() {
+        val processor = input.inputProcessor { // creates a new InputProcessor and adds it the the current conext
+            onKeyDown { key -> logger.info { "Key $:key is down!" } }
+        }
+
+        onDispose {
+            removeInputProcessor(processor) // we don't have to do this if we are closing the application
+        }
+    }
+}
+```
+
+
+### Implementing the `InputProcessor` interface
 ```Kotlin
 class MyGame(context: Context) : Game<Scene>(context), InputProcessor {
 
@@ -84,12 +102,15 @@ class MyGame(context: Context) : Game<Scene>(context), InputProcessor {
         context.addInputProcessor(this)
     }
 
-    // override any of the methods in InputProcessor that we want to actually make use of.
 
-    override fun dispose() {
-        context.removeInputProcessor(this) // we don't have to do this if we are closing the application
+    // override any of the methods in InputProcessor that we want to actually make use of.
+    override suspend fun Context.run() {
+        onDispose {
+            removeInputProcessor(this) // we don't have to do this if we are closing the application
+        }
     }
 }
 ```
+
 [[Prev | Polling]] | [[Home]]
 
