@@ -37,6 +37,7 @@ Switching threads:
 ```Kotlin
 private val job = Job()
 private val scope = CoroutineScope(job)
+
 fun switchThreads() {
     scope.launch {
         logger.info { "On scope context!" }
