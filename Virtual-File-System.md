@@ -26,3 +26,37 @@ fun loadData() {
     }
 }
 ```
+
+## VfsFile
+The thing that makes using a `Vfs` magical is using a `VfsFile`. The `VfsFile`, which contains a reference to a [PathInfo](), handles all the hard work on creating paths, normalizing the specified path, and much more. `PathInfo` offers a TON of utility extensions for transforming, creating, and reading paths. A `VfsFile` contains a reference to a `Vfs` that it belongs to. 
+
+### Creating paths and reading/writing
+
+Creating a new `VfsFile` based off an existing `VfsFile`. Usually the `root` of a `Vfs`. This only creates a **path** to the file. It does not actually do any I/O on it.
+
+```Kotlin
+val root: VfsFile = vfs.root // assuming we already have a root VfsFile created
+val textureFile = root["/path/to/file"]
+```
+Reading data from the `VfsFile`:
+
+```Kotlin
+textureFile.read() // reads as a ByteBuffer
+textureFile.readBytes() // reads as a ByteArray
+textureFile.readString() // reads as a String
+textureFile.readLines() // reads as a list of strings
+```
+
+Writing to key-value storage:
+
+```Kotlin
+val data = "My data!!"
+val file = root["/path/to/file"]
+file.writeKeystore(data)
+
+val result = file.readKeystore()
+println(result)
+```
+
+### Usage with Vfs
+A `Vfs` instance contains a property called `root` which is a `VfsFile`.
