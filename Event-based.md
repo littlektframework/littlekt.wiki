@@ -78,7 +78,7 @@ Implementing the `InputProcessor` interface in a `ContextListener`:
 
 ### Using an `InputProcessorBuilder` with syntactic sugar
 ```Kotlin
-class MyGame(context: Context) : Game<Scene>(context) {
+class MyGame(context: Context) : ContextListener(context) {
 
     // override any of the methods in InputProcessor that we want to actually make use of.
     override suspend fun Context.run() {
@@ -96,7 +96,7 @@ class MyGame(context: Context) : Game<Scene>(context) {
 
 ### Implementing the `InputProcessor` interface
 ```Kotlin
-class MyGame(context: Context) : Game<Scene>(context), InputProcessor {
+class MyGame(context: Context) : ContextListener(context), InputProcessor {
 
     init {
         context.addInputProcessor(this)
