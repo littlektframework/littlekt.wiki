@@ -38,7 +38,7 @@ Creating a new `VfsFile` based off an existing `VfsFile`. Usually the `root` of 
 val root: VfsFile = vfs.root // assuming we already have a root VfsFile created
 val textureFile = root["/path/to/file"]
 ```
-Reading data from the `VfsFile`:
+#### Reading data from the `VfsFile`:
 
 ```Kotlin
 textureFile.read() // reads as a ByteBuffer
@@ -46,13 +46,13 @@ textureFile.readBytes() // reads as a ByteArray
 textureFile.readString() // reads as a String
 textureFile.readLines() // reads as a list of strings
 ```
-Reading data from a JSON string:
+#### Reading data from a JSON string:
 ```Kotlin
 val myJsonFile: VfsFile = root["/path/to/json/file"]
 myJsonFile.decodeFromString<MyJsonDataObject>()
 ```
 
-Writing to key-value storage:
+#### Writing to key-value storage:
 
 ```Kotlin
 val data = "My data!!"
