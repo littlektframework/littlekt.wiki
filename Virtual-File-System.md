@@ -82,7 +82,7 @@ context.storageVfs["myUniqueKey"].readKeystore()
 `readTexture()`: reads the and creates a `Texture` and `prepares` it. Accepts parameters for setting the `Texture.minFilter`, `Texture.magFilter`, and whether to use `mipmaps`.
 
 ```Kotlin
-val texture = resourcesVfs["my_texture.png"].readTexture()
+val texture: Texture = resourcesVfs["my_texture.png"].readTexture()
 ```
 
 #### Reading an image as Pixmap
@@ -90,7 +90,7 @@ val texture = resourcesVfs["my_texture.png"].readTexture()
 `readPixmap()`: reads the file as a `Pixmap`. This does not create a `Texture`.
 
 ```Kotlin
-val pixmap = resourcesVfs["my_image.png"].readPixmap()
+val pixmap: Pixmap = resourcesVfs["my_image.png"].readPixmap()
 ```
 
 #### Reading a TextureAtlas
@@ -130,7 +130,7 @@ If we aren't loading all the levels of a `LDtk` file at once, we can load other 
 val level: LDtkLevel = resourcesVfs["my_world.ldtk"].readLDtkLevel(levelIdx = 1)
 ```
 
-#### Reaading an AudioClip
+#### Reading an AudioClip
 
 `readAudioClip()`: read the file as an `AudioClip`.
 
