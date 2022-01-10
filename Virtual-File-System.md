@@ -46,15 +46,20 @@ textureFile.readBytes() // reads as a ByteArray
 textureFile.readString() // reads as a String
 textureFile.readLines() // reads as a list of strings
 ```
+Reading data from a JSON string:
+```Kotlin
+val myJsonFile: VfsFile = root["/path/to/json/file"]
+myJsonFile.decodeFromString<MyJsonDataObject>()
+```
 
 Writing to key-value storage:
 
 ```Kotlin
 val data = "My data!!"
-val file = root["/path/to/file"]
+val file: VfsFile = root["/path/to/file"]
 file.writeKeystore(data)
 
-val result = file.readKeystore()
+val result: String = file.readKeystore()
 println(result)
 ```
 
