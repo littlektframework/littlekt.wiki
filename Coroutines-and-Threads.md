@@ -3,9 +3,13 @@
 ## Coroutines
 The `Context` is the default scope that should be used instead of `GlobalScope` in a **LittleKt** application. We can also use the `KtScope` object which points to the same `CoroutineContext`. Sometimes it might be easier to switch using `KtScope` vs trying to a `Context` reference.
 
-LittleKt provides a main implementation of coroutine dispatchers called.
+LittleKt provides two main implementations of coroutine dispatchers:
 
 * `RenderingThreadDispatcher`: executes tasks on the main rendering thread. Available via `Disptachers.KT`. This is the default dispatcher used by the `Context` / `KtScope` internally.
+* `AsyncThreadDispatcher`: wraps an `AsyncExecutor` to execute tasks.
+  - `newSingleThreadAsyncContext()`: factory method that creates an `AsyncExecutor` with a single thread.
+  - `newAsyncContext(numThreads)`: factory method that creates an `AsyncExecutor` with the specified amount of threads.
+  - `AsyncThreadDispatcher`: class that allows to wrap an existing `AsyncExecutor`. Ensure that the `threads` property is set to the correct number of threads.
 
 LittleKt also provides a few utility methods:
 
@@ -28,6 +32,20 @@ suspend fun Context.doWork() {
 suspend fun Context.doWork() {
     KtScope.launch { // the same thing as context.launch
         logger.info { "A coroutine from the render thread!" }
+    }
+}
+```
+
+Performing asynchronous work outside the rendering thread:
+```Kotlin
+fun doAsyncWork() {
+    val executor = newSingleThreadAsyncContext()
+    KtScope.launch {
+        logger.info { "On render thread" }
+        withContext(executor) {
+            logger.info { "On async thread" }
+        }
+        logger.info { "Back on render thread" }
     }
 }
 ```
