@@ -74,8 +74,6 @@ Gamepad events:
 * `gamepadJoystickMoved`: called when a joystick on a gamepad is moved. Reports the stick and the current axis values of that joystick.
 * `gamepadTriggerChanged`: called when a trigger axis is changed. This is mainly to handle trigger buttons such as the `LT` and `RT` buttons on an Xbox controller.
 
-Implementing the `InputProcessor` interface in a `ContextListener`:
-
 ### Using an `InputProcessorBuilder` with syntactic sugar
 ```Kotlin
 class MyGame(context: Context) : ContextListener(context) {
