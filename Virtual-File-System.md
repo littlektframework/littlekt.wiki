@@ -57,11 +57,20 @@ myJsonFile.decodeFromString<MyJsonDataObject>()
 ```Kotlin
 val data = "My data!!"
 val file: VfsFile = root["/path/to/file"]
-file.writeKeystore(data)
+file.writeKeystore(data) // uses the paths basename as the key
 
-val result: String = file.readKeystore()
+val result: String = file.readKeystore() // uses the paths basename as the key
 println(result)
 ```
 
-### Usage with Vfs
-A `Vfs` instance contains a property called `root` which is a `VfsFile`.
+### Usage with Vfs and Context
+A `Vfs` instance contains a property called `root` which is a `VfsFile`. A `Vfs` requires a the path to the base directory when constructing. The root `VfsFile` is constructed based off that path.
+
+A `Context` creates two `VfsFile` instances. One is a `resourcesVfs` which points to the projects **resources** directory. The second is the `storageVfs` which points to the **storage** directory for storing key-value data.
+
+```Kotlin
+val context: Context
+context.resourcesVfs["path/to/file/in/resources"].readBytes()
+context.storageVfs["myUniqueKey"].readKeystore()
+```
+
