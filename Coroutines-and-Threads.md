@@ -69,3 +69,18 @@ fun switchThreads() {
     }
 }
 ```
+
+We can even pass data to the rendering thread from another thread using `Context.postRunnable()`. This will run the runnable in the rendering thread on the next frame before `render()` is called:
+
+```Kotlin
+fun postRunnableWork() {
+    val executor = newSingleThreadAsyncContext()
+    KtScope.launch(executor) {
+        logger.info { "On async thread" }
+        context.postRunnable {
+            logger.info { "I will run on the render thread next frame!" }
+        }
+        logger.info { "Still on async thread" }
+    }
+}
+```
