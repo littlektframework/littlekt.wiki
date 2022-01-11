@@ -60,3 +60,43 @@ val texture: Texture = resourcesVfs["texture.png"].readTexture()
 val slices: List<TextureSlice> = texture.sliceWidthBorder(context, sliceWidth = 16, sliceHeight = 16, border = 1, mipmaps = true)
 ```
 
+## SpriteBatch
+
+A [SpriteBatch](https://github.com/littlektframework/littlekt/blob/master/core/src/commonMain/kotlin/com/lehaine/littlekt/graphics/SpriteBatch.kt) batches the geometry for drawing a single texture into a single draw call. A `SpriteBatch` uses a [Mesh](https://github.com/littlektframework/littlekt/blob/master/core/src/commonMain/kotlin/com/lehaine/littlekt/graphics/Mesh.kt) internally to render the geometry. A `Spritebatch` must either called `begin` and `end` methods or the `use` method to do any drawing. The drawing must be done between the calls of these methods. 
+``
+
+```Kotlin
+val batch = SpriteBatch(context)
+
+onRender {
+    batch.use {
+       // drawing logic goes here
+    }
+
+    // or we can use:
+
+    batch.begin()
+    // do drawing logic here
+    batch.end()
+}
+```
+
+`SpriteBatch` assumes the active texture unit is **0**. When using a custom shader or binding a texture ourself, we must ensure we reset the active texture unit by calling:
+
+```Kotlin
+val gl: GL = context.gl
+gl.activeTexture(GL.TEXTURE0)
+```
+
+### Drawing a texture
+
+```Kotlin
+val batch = SpriteBatch(context)
+val texture: Texture = resourcesVfs["texture.png"].readTexture()
+
+onRender {
+    batch.use {
+       it.draw(texture, x = 50f, y = 25f)
+    }
+}
+```
