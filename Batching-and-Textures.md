@@ -88,15 +88,20 @@ val gl: GL = context.gl
 gl.activeTexture(GL.TEXTURE0)
 ```
 
-### Drawing a texture
+### Drawing textures and texture slices
 
 ```Kotlin
 val batch = SpriteBatch(context)
 val texture: Texture = resourcesVfs["texture.png"].readTexture()
+val slices = texture.slice(16, 16)
+val person = slices[0][0]
 
 onRender {
     batch.use {
+       // the draw method also contains a few more parameters such as origin, scale, rotation, colors, and flipping.
+       // they all have a default value so we don't have to specify them.
        it.draw(texture, x = 50f, y = 25f)
+       it.draw(person, x = 5f, y = 50f)
     }
 }
 ```
