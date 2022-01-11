@@ -70,3 +70,13 @@ val cache = BitmapFontCache(font)
 
 cache.clear() // clears any data
 ```
+
+### Dispose of a Bitmap Font
+
+Once we are done we can call the `dispose()` method on the `BitmapFont` object.
+```Kotlin
+val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
+
+onDispose {
+    font.dispose() font is no longer usable
+}
