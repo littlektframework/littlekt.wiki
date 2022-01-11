@@ -35,8 +35,10 @@
 <details><summary>Graphics</summary>
 
 * [[Batching and Textures]]
-* [[Bitmap Fonts]]
-* [[TTF Files and Rendering]]
+* Fonts
+  - [[Bitmap Fonts]]
+  - [[TTF Files and Rendering]]
+  - [[Glyph Layouts]]
 * [[Texture Atlas]]
 * [[Cameras and Viewports]]
 * [[Creating and Playing Animations]]
