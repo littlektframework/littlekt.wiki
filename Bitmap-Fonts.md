@@ -13,6 +13,8 @@ val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
 
 Each `BitmapFont` object contains its own internal [BitmapFontCache]() which is an extension of a [FontCache](). When we draw directly with the font, it will store the geometry of the glyphs drawn internally. This will clear any existing text. If we want to draw strings of text at different positions and colors we will need to create our own `BitmapFontCache`.
 
+Multi-line texts, wrapping, and horizontally aligning text are all supported. Wrapping works by specifying the max width that the area of a font should take up. If it exceeds it, the internal glyph layout will wrap the text.
+
 #### Drawing directly with a `BitmapFont`:
 
 ```Kotlin
@@ -74,9 +76,33 @@ cache.clear() // clears any data
 ### Dispose of a Bitmap Font
 
 Once we are done we can call the `dispose()` method on the `BitmapFont` object.
+
 ```Kotlin
 val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
 
 onDispose {
     font.dispose() font is no longer usable
 }
+```
+
+## Glyph Layout
+
+Internally, a `FontCache` uses a [GlyphLayout](). The `GlyphLayout` handles are the measuring of the text as well as wrapping the text. We can create our own `GlyphLayout` to measure text if needed. The lines of text are then stored in a `GlyphRun` which holds the glyphs of the specified font for that line of text. This does not handle any sort of drawing or caching of data.
+
+```Kotlin
+val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
+val layout = GlyphLayout()
+layout.setText(font, "My text", color = Color.WHITE, width = 0f, scaleX = 1f, scaleY = 1f, align = HAlign.LEFT, wrap = false)
+
+println("width: ${layout.width} - height: ${layout.height}")
+
+// iterate through the runs of the layout and print out each character
+layout.runs.forEach { run ->
+    val x = run.x
+    val y = run.y
+    run.glyphs.forEeach { glyph ->
+        print(glyph.code.toChar())
+    }
+    println()
+}
+```
