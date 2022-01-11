@@ -90,6 +90,8 @@ gl.activeTexture(GL.TEXTURE0)
 
 ### Drawing textures and texture slices
 
+`SpriteBatch` contains many methods for drawing but the common draw methods are for drawing textures and slices of textures:
+
 ```Kotlin
 val batch = SpriteBatch(context)
 val texture: Texture = resourcesVfs["texture.png"].readTexture()
