@@ -33,12 +33,11 @@ The wiki is currently under construction and many pages may not have been create
 <summary>Graphics</summary>
 
 * [[Batching and Textures]]
+  - [[Texture Atlas]]
 * Fonts
   - [[Bitmap Fonts]]
   - [[TTF Files and Rendering]]
   - [[Glyph Layouts]]
-* [[Textures]]
-  - [[Texture Atlas]]
 * [[Cameras and Viewports]]
 * [[Creating and Playing Animations]]
 * [[Creating and Emitting Particles]]
