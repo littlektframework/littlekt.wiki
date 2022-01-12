@@ -81,6 +81,6 @@ Once we are done we can call the `dispose()` method on the `BitmapFont` object.
 val font: BitmapFont = resourcesVfs["arial_32.fnt"].readBitmapFont()
 
 onDispose {
-    font.dispose() font is no longer usable
+    font.dispose() // font is no longer usable
 }
 ```
