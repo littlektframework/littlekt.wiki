@@ -23,6 +23,7 @@
 * Types
   - [[Polling]]
   - [[Event based]]
+* [[Cursor]]
 
 </details>
 
