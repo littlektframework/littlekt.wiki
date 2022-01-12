@@ -10,7 +10,7 @@ The first thing when creating a new LittleKt application is to create a `LittleK
 // Under jvmMain/kotlin/my/game
 
 fun main(args: Array<String>) {
-    createLittleKtApp {
+    val app = createLittleKtApp {
         width = 960
         height = 540
         vSync = true
