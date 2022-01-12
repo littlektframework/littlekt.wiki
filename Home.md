@@ -23,6 +23,7 @@ The wiki is currently under construction and many pages may not have been create
 * Types
   - [[Polling]]
   - [[Event based]]
+* [[Cursor]]
 
 [[Virtual File System]]
 
