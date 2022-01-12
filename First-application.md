@@ -15,8 +15,6 @@ fun main(args: Array<String>) {
         height = 540
         vSync = true
         title = "My First LittleKt App"
-    }.start {
-        DisplayTest(it)
     }
 }
 ```
