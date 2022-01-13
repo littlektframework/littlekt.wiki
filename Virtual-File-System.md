@@ -13,6 +13,7 @@ By default, Kotlin multiplatform projects don't offer any data buffer type objec
 The `Vfs` offers a few methods for both reading files and key-value storage.
 
 * `readBytes()`: reads a file with the given paths and returns it as a `ByteBuffer`
+* `readStream()`: opens a stream to a file and which allows buffered reading of data from the stream
 * `store()`: store data as with the specified key.
 * `load()`: reads from the key-store storage as a `ByteBuffer`.
 * `loadString()`: read from the key-store storage as a `String`.
@@ -36,15 +37,16 @@ Creating a new `VfsFile` based off an existing `VfsFile`. Usually the `root` of 
 
 ```Kotlin
 val root: VfsFile = vfs.root // assuming we already have a root VfsFile created
-val textureFile = root["/path/to/file"]
+val myFile: VfsFile = root["/path/to/file"]
 ```
 #### Reading data from the `VfsFile`:
 
 ```Kotlin
-textureFile.read() // reads as a ByteBuffer
-textureFile.readBytes() // reads as a ByteArray
-textureFile.readString() // reads as a String
-textureFile.readLines() // reads as a list of strings
+myFile.read() // reads as a ByteBuffer
+myFile.readStream() // opens a stream for buffered reading
+myFile.readBytes() // reads as a ByteArray
+myFile.readString() // reads as a String
+myFile.readLines() // reads as a list of strings
 ```
 #### Reading data from a JSON string:
 ```Kotlin
@@ -136,4 +138,12 @@ val level: LDtkLevel = resourcesVfs["my_world.ldtk"].readLDtkLevel(levelIdx = 1)
 
 ```Kotlin
 val audioClip: AudioClip = resourcesVfs["my_audio.wav"].readAudioClip()
+```
+
+#### Reading an AudioStream
+
+`readAudioStream()`: read the file as an `AudioStream`.
+
+```Kotlin
+val audioStream: AudioStream = resourcesVfs["my_music.mp3"].readAudioStream()
 ```
