@@ -1,1 +1,1 @@
-The wiki is located here: https://littlekt.com/wiki/
+The docs are located here: https://littlekt.com/docs/
